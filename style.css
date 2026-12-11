@@ -303,3 +303,11 @@ footer {
 
   .course-list li { grid-template-columns: 1fr; gap: 2px; }
 }
+
+/* reverse numbering: newest paper = highest number */
+main { counter-reset: paper 9; } /* set to (number of papers + 1) */
+.paper { counter-increment: paper -1; }
+.paper-title::before {
+  content: counter(paper) ". ";
+  color: #888;
+}
